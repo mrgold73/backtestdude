@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forex Risk/Reward Calculator</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            padding: 1em;
+            text-align: center;
+        }
+        section {
+            margin: 2em;
+        }
+        input, button {
+            padding: 0.5em;
+            margin: 0.5em;
+            border-radius: 5px;
+            border: 1px solid #333;
+            background-color: #1e1e1e;
+            color: #ffffff;
+        }
+        button {
+            cursor: pointer;
+            background-color: #007bff;
+            border: none;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 1em;
+            padding: 1em;
+            background-color: #1e1e1e;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Forex Risk/Reward Calculator</h1>
+    </header>
+    <section>
+        <h2>Calculator</h2>
+        <label for="entryPrice">Entry Price:</label>
+        <input type="number" id="entryPrice" placeholder="Enter Entry Price"><br>
+        <label for="exitPrice">Exit Price:</label>
+        <input type="number" id="exitPrice" placeholder="Enter Exit Price"><br>
+        <label for="risk">Risk (in %):</label>
+        <input type="number" id="risk" placeholder="Enter Risk %"><br>
+        <button onclick="calculateRR()">Calculate RR</button>
+        <div class="results" id="results"></div>
+    </section>
+    <section>
+        <h2>Trade Journal</h2>
+        <!-- Placeholder for trade journal inputs -->
+        <div>Trade Journal Functionality Goes Here</div>
+    </section>
+    <section>
+        <h2>Interactive Charts</h2>
+        <!-- Placeholder for interactive charts -->
+        <div>Charts Functionality Goes Here</div>
+    </section>
+    <script>
+        function calculateRR() {
+            const entryPrice = parseFloat(document.getElementById('entryPrice').value);
+            const exitPrice = parseFloat(document.getElementById('exitPrice').value);
+            const risk = parseFloat(document.getElementById('risk').value);
+
+            if (!entryPrice || !exitPrice || isNaN(risk)) {
+                alert("Please enter valid values.");
+                return;
+            }
+
+            const pnl = exitPrice - entryPrice;
+            const riskAmount = (risk / 100) * entryPrice;
+            const rr = pnl / riskAmount;
+
+            document.getElementById('results').innerHTML = `
+                <p>PNL: ${pnl.toFixed(2)}</p>
+                <p>Risk Amount: ${riskAmount.toFixed(2)}</p>
+                <p>Risk/Reward Ratio: ${rr.toFixed(2)}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
